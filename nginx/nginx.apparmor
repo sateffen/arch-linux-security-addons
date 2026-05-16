@@ -1,0 +1,25 @@
+abi <abi/4.0>,
+
+include <tunables/global>
+
+/usr/bin/nginx {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include if exists <local/usr.bin.nginx>
+
+  capability chown,
+  capability dac_override,
+  capability net_bind_service,
+  capability setgid,
+  capability setpcap,
+  capability setuid,
+
+  network tcp,
+  network udp,
+
+  /etc/nginx/{,**} r,
+  /run/nginx.pid rw,
+  /var/cache/nginx/{,**} rw,
+  /var/lib/nginx/{,**} rw,
+  /var/log/nginx/*.log rw,
+}

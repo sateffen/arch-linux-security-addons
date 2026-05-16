@@ -1,0 +1,23 @@
+abi <abi/4.0>,
+
+include <tunables/global>
+
+/usr/bin/unbound {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include if exists <local/usr.bin.unbound>
+
+  capability net_bind_service,
+  capability setgid,
+  capability setuid,
+  capability sys_chroot,
+  capability sys_resource,
+  deny capability net_admin,
+
+  network tcp,
+  network udp,
+
+  /etc/unbound/{,**} r,
+  /run/unbound/{,**} rw,
+  /etc/ssl/certs/{,**} r,
+}

@@ -1,0 +1,17 @@
+pkgname=nginx-security-addons
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Additional nginx security configurations (systemd, apparmor)'
+arch=('any')
+url='https://github.com/sateffen/arch-linux-security-addons'
+license=('MIT')
+depends=('nginx')
+optdepends=('apparmor: AppArmor profile support')
+source=('nginx.apparmor' 'nginx.systemd.conf')
+sha256sums=('d97400e4a19a0e51760c91096ba9a2ec6861e0cd0f7fec982a10d64c2d264a49'
+    'ff686f6c5f35c92bec02e18c6675073c640383bf3f29aaef325daa94fda6ff8f')
+
+package() {
+    install -Dm644 "$srcdir/nginx.apparmor" "$pkgdir/etc/apparmor.d/usr.bin.nginx"
+    install -Dm644 "$srcdir/nginx.systemd.conf" "$pkgdir/usr/lib/systemd/system/nginx.service.d/nginx-security-addons.conf"
+}

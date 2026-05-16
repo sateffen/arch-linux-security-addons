@@ -1,0 +1,14 @@
+pkgname=boinc-security-addons
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Additional BOINC security configurations (systemd, apparmor)'
+arch=('any')
+url='https://github.com/sateffen/arch-linux-security-addons'
+license=('MIT')
+depends=('boinc')
+source=('boinc-client.systemd.conf')
+sha256sums=('e4b4e4d393e3d6521135d10a7e01108a54fb6a40849f748a0cec5876fc46d55e')
+
+package() {
+    install -Dm644 "$srcdir/boinc-client.systemd.conf" "$pkgdir/usr/lib/systemd/system/boinc-client.service.d/boinc-security-addons.conf"
+}
