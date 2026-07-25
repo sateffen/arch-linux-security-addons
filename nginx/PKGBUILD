@@ -1,5 +1,5 @@
 pkgname=nginx-security-addons
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Additional nginx security configurations (systemd, apparmor)'
 arch=('any')
@@ -9,7 +9,7 @@ depends=('nginx')
 optdepends=('apparmor: AppArmor profile support')
 source=('nginx.apparmor' 'nginx.systemd.conf')
 sha256sums=('d97400e4a19a0e51760c91096ba9a2ec6861e0cd0f7fec982a10d64c2d264a49'
-    'ff686f6c5f35c92bec02e18c6675073c640383bf3f29aaef325daa94fda6ff8f')
+    '5967c68dde2696e4aa3f437ba02d0ba0abc3e7507d28a3cc73c342b82575ce47')
 
 package() {
     install -Dm644 "$srcdir/nginx.apparmor" "$pkgdir/etc/apparmor.d/usr.bin.nginx"

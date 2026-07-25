@@ -21,6 +21,10 @@ explaining each option as well, so I'd just create a copy at the end anyway. If
 you want to learn more about systemd security options or details about why nginx
 needs certain options set, head to them - you won't find a better explanation!
 
+> [!NOTE]
+> I added `/var/lib/nginx` as ReadWritePath (stated in the customizations as well)
+> because otherwise uploads don't work with services like forgejo as example. 
+
 ## AppArmor
 
 As second layer we add more limits to nginx by applying a proper AppArmor profile.
