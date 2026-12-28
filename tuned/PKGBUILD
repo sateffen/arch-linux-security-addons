@@ -1,0 +1,14 @@
+pkgname=tuned-security-addons
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Additional tuned security configurations (systemd)'
+arch=('any')
+url='https://github.com/sateffen/arch-linux-security-addons'
+license=('MIT')
+depends=('tuned')
+source=('tuned.systemd.conf')
+sha256sums=('d62774640b018b55bb806f68d6384dd107046826ad9f9239cceea85b4e904d4f')
+
+package() {
+    install -Dm644 "$srcdir/tuned.systemd.conf" "$pkgdir/usr/lib/systemd/system/tuned.service.d/tuned-security-addons.conf"
+}
