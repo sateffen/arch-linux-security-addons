@@ -15,15 +15,11 @@ its own user if configured, but it still starts as root usually).
 
 ## systemd
 
-The systemd configuration is actually copied from [linux-audit.com](https://linux-audit.com/systemd/hardening-profiles/nginx/).
-I started out writing my own config, but linux-audit did that research already,
-explaining each option as well, so I'd just create a copy at the end anyway. If
-you want to learn more about systemd security options or details about why nginx
-needs certain options set, head to them - you won't find a better explanation!
-
-> [!NOTE]
-> I added `/var/lib/nginx` as ReadWritePath (stated in the customizations as well)
-> because otherwise uploads don't work with services like forgejo as example. 
+The systemd configuration is inspired by [linux-audit.com](https://linux-audit.com/systemd/hardening-profiles/nginx/).
+First I wanted to copy it, but there are some things I wanted to change, so I
+took the basic parts, but changed stuff so it works for me. If you want to learn
+more about systemd security options or details about why nginx needs certain
+options set, head to them - you won't find a better explanation!
 
 ## AppArmor
 

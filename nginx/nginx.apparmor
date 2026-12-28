@@ -11,14 +11,13 @@ include <tunables/global>
   capability dac_override,
   capability net_bind_service,
   capability setgid,
-  capability setpcap,
   capability setuid,
 
   network tcp,
   network udp,
 
   /etc/nginx/{,**} r,
-  /run/nginx.pid rw,
+  owner /run/nginx.pid rwk,
   /var/cache/nginx/{,**} rw,
   /var/lib/nginx/{,**} rw,
   /var/log/nginx/*.log rw,
