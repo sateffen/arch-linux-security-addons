@@ -1,10 +1,10 @@
-abi <abi/4.0>,
+abi <abi/5.0>,
 
 include <tunables/global>
 
 /usr/bin/nginx {
   include <abstractions/base>
-  include <abstractions/nameservice>
+  include <abstractions/nameservice-strict>
   include if exists <local/usr.bin.nginx>
 
   capability chown,
@@ -13,8 +13,23 @@ include <tunables/global>
   capability setgid,
   capability setuid,
 
-  network tcp,
-  network udp,
+  # only allow http1/http2/http3
+  network (bind, listen, accept) inet  stream port=80,
+  network (bind, listen, accept) inet6 stream port=80,
+  network (bind, listen, accept) inet  stream port=443,
+  network (bind, listen, accept) inet6 stream port=443,
+  network (bind, listen, accept) inet  dgram  port=443,
+  network (bind, listen, accept) inet6 dgram  port=443,
+
+  # allow connecting to upstreams
+  network (create, connect, send, receive, getattr, setattr, getopt, setopt, shutdown) inet  stream,
+  network (create, connect, send, receive, getattr, setattr, getopt, setopt, shutdown) inet6 stream,
+
+  # allow DNS (udp to port 53, tcp is covered by the previous rule)
+  network (connect, send, receive) inet dgram peer=(port=53),
+  network (connect, send, receive) inet6 dgram peer=(port=53),
+  network (create, getattr, getopt, setopt, shutdown) inet dgram,
+  network (create, getattr, getopt, setopt, shutdown) inet6 dgram,
 
   /etc/nginx/{,**} r,
   owner /run/nginx.pid rwk,
