@@ -1,0 +1,62 @@
+abi <abi/5.0>,
+
+include <tunables/global>
+
+/usr/bin/boinc {
+  include <abstractions/base>
+  include <abstractions/consoles>
+  include <abstractions/devices-usb-read>
+  include <abstractions/nameservice-strict>
+  include <abstractions/ssl_certs>
+  include <abstractions/user-tmp>
+
+  # Creating sockets, setting socket options
+  network (create, getopt, setopt, getattr, setattr, shutdown) udp,
+  network (create, getopt, setopt, getattr, setattr, shutdown) tcp,
+  # Allow listening on local host for boinccmd
+  network (bind, listen, accept) inet  stream ip=127.0.0.1,
+  network (bind, listen, accept) inet6 stream ip=::1,
+  # Allow connecting to boinc server (http/https only)
+  network (connect, send, receive) tcp peer=(port=80),
+  network (connect, send, receive) tcp peer=(port=443),
+  network (connect, send, receive) udp peer=(port=443),
+  # Allow DNS (udp/tcp to port 53)
+  network (connect, send, receive) tcp peer=(port=53),
+  network (connect, send, receive) udp peer=(port=53),
+
+  signal,
+
+  ptrace read,
+
+  deny /proc/sys/kernel/unprivileged_userns_clone r,
+  deny /proc/sys/user/max_user_namespaces r,
+  deny /run/log/journal/ r,
+  deny /usr/bin/docker rx,
+  deny /usr/bin/podman rx,
+  deny /var/log/journal/ r,
+  deny /var/log/journal/** r,
+
+  /bin/sh mrix,
+  /bin/uname mrix,
+  /etc/boinc/ r,
+  /etc/boinc/** r,
+  /proc/ r,
+  /proc/*/stat r,
+  /sys/class/power_supply/ r,
+  /sys/fs/cgroup/system.slice/boinc-client.service/cpu.max r,
+  /usr/bin/bash mrix,
+  /usr/bin/boinc mrix,
+  /usr/bin/file mrix,
+  /usr/bin/stat mrix,
+  /usr/bin/uname mrix,
+  /usr/lib/ r,
+  /usr/share/file/misc/magic.mgc r,
+  /var/lib/boinc/ r,
+  /var/lib/boinc/** rwk,
+  /var/lib/boinc/projects/** mrwkix,
+  owner /proc/*/cgroup r,
+  owner /proc/*/cmdline r,
+  owner /proc/*/fd/ r,
+  owner /proc/*/mountinfo r,
+  owner /proc/*/task/*/mountinfo r,
+}

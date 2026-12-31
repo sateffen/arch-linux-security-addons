@@ -21,6 +21,9 @@ with this configuration, I assume others do as well.
 
 ## AppArmor
 
-At the moment I don't use an AppArmor profile for BOINC, as there are still some
-problems to solve. systemd provides a very valuable protection, but at some point
-I hope I can provide a working profile.
+This apparmor profile is quite basic (no child-profiles or anything) and allows the
+bare basics for BOINC. It prevents usage of podman or docker, as well as collecting
+information about user-namespaces. As I contribute to the WCG, I can only test that
+provider, other providers might not accept these limitations. Additionally, the process
+is allowed to listen on localhost, so if you want to use the remote manager, that won't
+work.
