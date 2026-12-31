@@ -1,23 +1,34 @@
-abi <abi/4.0>,
+abi <abi/5.0>,
 
 include <tunables/global>
 
-/usr/bin/unbound {
+/usr/bin/unbound flags=(attach_disconnected.path=/att/unbound/) {
   include <abstractions/base>
   include <abstractions/nameservice>
   include if exists <local/usr.bin.unbound>
+
+  deny capability net_admin,
 
   capability net_bind_service,
   capability setgid,
   capability setuid,
   capability sys_chroot,
   capability sys_resource,
-  deny capability net_admin,
 
-  network tcp,
-  network udp,
+  # Creating sockets, setting socket options
+  network (create, getopt, setopt, getattr, setattr, shutdown) udp,
+  network (create, getopt, setopt, getattr, setattr, shutdown) tcp,
+  # Allow listening on port 5353 (UDP and TCP)
+  network (bind, send, receive) udp port=5353,
+  network (bind, listen, accept, send, receive) tcp port=5353,
+  # Allow outgoing DoT traffic (DoT only)
+  network (connect, send, receive) tcp peer=(port=853),
 
+  unix type=stream addr=@/run/unbound/control,
+
+  /etc/ssl/certs/{,**} r,
   /etc/unbound/{,**} r,
   /run/unbound/{,**} rw,
-  /etc/ssl/certs/{,**} r,
+  /att/unbound/systemd/journal/dev-log w,
+  /att/unbound/systemd/notify w,
 }

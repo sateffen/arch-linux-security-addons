@@ -1,5 +1,5 @@
 pkgname=unbound-security-addons
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Additional Unbound security configurations (apparmor)'
 arch=('any')
@@ -8,7 +8,7 @@ license=('MIT')
 depends=('unbound')
 optdepends=('apparmor: AppArmor profile support')
 source=('unbound.apparmor')
-sha256sums=('1114cd5600bf10feaed29457f758e4f372c7e69dada0bc18ee373a5a86face23')
+sha256sums=('af45fc12e70693561143f19f25ad1941e3540c33f802ce17c700672b5b5142a5')
 
 package() {
     install -Dm644 "$srcdir/unbound.apparmor" "$pkgdir/etc/apparmor.d/usr.bin.unbound"

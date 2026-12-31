@@ -22,3 +22,7 @@ upstream SELinux policies I couldn't find any, that grant this capability as wel
 this difference obvious I've added an explicit `deny` statement for that capability. If I
 detect any problems in future, it might change, but until then let's keep the principal of
 least privilege.
+
+> [!IMPORTANT]
+> unbound is only allowed to listen on port 5353, and send DoT (DNS over TLS) requests to
+> port 853. If you have a different setup, this will block you!
