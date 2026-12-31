@@ -13,23 +13,18 @@ include <tunables/global>
   capability setgid,
   capability setuid,
 
-  # only allow http1/http2/http3
-  network (bind, listen, accept) inet  stream port=80,
-  network (bind, listen, accept) inet6 stream port=80,
-  network (bind, listen, accept) inet  stream port=443,
-  network (bind, listen, accept) inet6 stream port=443,
-  network (bind, listen, accept) inet  dgram  port=443,
-  network (bind, listen, accept) inet6 dgram  port=443,
+  # Creating sockets, setting socket options
+  network (create, getopt, setopt, getattr, setattr, shutdown) udp,
+  network (create, getopt, setopt, getattr, setattr, shutdown) tcp,
+  # Allow listening for http1/http2/http3
+  network (bind, listen, accept, send, receive) tcp port=80,
+  network (bind, listen, accept, send, receive) tcp port=443,
+  network (bind, send, receive) udp port=443,
 
-  # allow connecting to upstreams
-  network (create, connect, send, receive, getattr, setattr, getopt, setopt, shutdown) inet  stream,
-  network (create, connect, send, receive, getattr, setattr, getopt, setopt, shutdown) inet6 stream,
-
-  # allow DNS (udp to port 53, tcp is covered by the previous rule)
-  network (connect, send, receive) inet dgram peer=(port=53),
-  network (connect, send, receive) inet6 dgram peer=(port=53),
-  network (create, getattr, getopt, setopt, shutdown) inet dgram,
-  network (create, getattr, getopt, setopt, shutdown) inet6 dgram,
+  # Allow connecting to upstreams (http1/http2 only)
+  network (connect, send, receive) tcp,
+  # Allow DNS (udp to port 53, tcp is covered by the previous rule)
+  network (connect, send, receive) udp peer=(port=53),
 
   /etc/nginx/{,**} r,
   owner /run/nginx.pid rwk,
