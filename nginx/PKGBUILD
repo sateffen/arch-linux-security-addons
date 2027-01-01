@@ -1,5 +1,5 @@
 pkgname=nginx-security-addons
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc='Additional nginx security configurations (systemd, apparmor)'
 arch=('any')
@@ -8,7 +8,7 @@ license=('MIT')
 depends=('nginx')
 optdepends=('apparmor: AppArmor profile support')
 source=('nginx.apparmor' 'nginx.systemd.conf')
-sha256sums=('e30572c4b30cfa44cda0aec0b274a7e1f5512740d346a5701d96bbe6b0c293aa'
+sha256sums=('f165fed7f2ec22b7f02e568cfdb44bfceb50dff032444efc910b86a5d8ae7869'
     '037d38cb7c843bde24c7ddf47e16a183661f1f8370727c7b682a038e75731976')
 
 package() {

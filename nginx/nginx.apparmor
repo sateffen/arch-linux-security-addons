@@ -2,7 +2,7 @@ abi <abi/5.0>,
 
 include <tunables/global>
 
-/usr/bin/nginx {
+/usr/bin/nginx flags=(attach_disconnected.path=/att/nginx/) {
   include <abstractions/base>
   include <abstractions/nameservice-strict>
   include if exists <local/usr.bin.nginx>
@@ -14,17 +14,17 @@ include <tunables/global>
   capability setuid,
 
   # Creating sockets, setting socket options
-  network (create, getopt, setopt, getattr, setattr, shutdown) udp,
-  network (create, getopt, setopt, getattr, setattr, shutdown) tcp,
+  network (create, getopt, setopt, getattr, setattr, shutdown) dgram,
+  network (create, getopt, setopt, getattr, setattr, shutdown) stream,
   # Allow listening for http1/http2/http3
-  network (bind, listen, accept, send, receive) tcp port=80,
-  network (bind, listen, accept, send, receive) tcp port=443,
-  network (bind, send, receive) udp port=443,
+  network (bind, listen, accept, send, receive) stream port=80,
+  network (bind, listen, accept, send, receive) stream port=443,
+  network (bind, send, receive) dgram port=443,
 
   # Allow connecting to upstreams (http1/http2 only)
-  network (connect, send, receive) tcp,
+  network (connect, send, receive) stream,
   # Allow DNS (udp to port 53, tcp is covered by the previous rule)
-  network (connect, send, receive) udp peer=(port=53),
+  network (connect, send, receive) dgram peer=(port=53),
 
   /etc/nginx/{,**} r,
   owner /run/nginx.pid rwk,
