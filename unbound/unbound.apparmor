@@ -4,7 +4,8 @@ include <tunables/global>
 
 /usr/bin/unbound flags=(attach_disconnected.path=/att/unbound/) {
   include <abstractions/base>
-  include <abstractions/nameservice>
+  include <abstractions/nameservice-strict>
+  include <abstractions/ssl_certs>
   include if exists <local/usr.bin.unbound>
 
   deny capability net_admin,
@@ -16,19 +17,21 @@ include <tunables/global>
   capability sys_resource,
 
   # Creating sockets, setting socket options
-  network (create, getopt, setopt, getattr, setattr, shutdown) udp,
-  network (create, getopt, setopt, getattr, setattr, shutdown) tcp,
+  network (create, getopt, setopt, getattr, setattr, shutdown) dgram,
+  network (create, getopt, setopt, getattr, setattr, shutdown) stream,
   # Allow listening on port 5353 (UDP and TCP)
-  network (bind, send, receive) udp port=5353,
-  network (bind, listen, accept, send, receive) tcp port=5353,
+  network (bind, send, receive) dgram port=5353,
+  network (bind, listen, accept, send, receive) stream port=5353,
   # Allow outgoing DoT traffic (DoT only)
-  network (connect, send, receive) tcp peer=(port=853),
+  network (connect, send, receive) stream peer=(port=853),
+
+  network (create, bind, getattr, receive, send) netlink raw,
 
   unix type=stream addr=@/run/unbound/control,
 
+  /att/unbound/systemd/journal/dev-log w,
+  /att/unbound/systemd/notify w,
   /etc/ssl/certs/{,**} r,
   /etc/unbound/{,**} r,
   /run/unbound/{,**} rw,
-  /att/unbound/systemd/journal/dev-log w,
-  /att/unbound/systemd/notify w,
 }

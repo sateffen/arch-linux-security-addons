@@ -1,0 +1,17 @@
+abi <abi/5.0>,
+
+include <tunables/global>
+
+/usr/bin/unbound-control flags=(attach_disconnected.path=/att/unbound-control/) {
+  include <abstractions/base>
+  include <abstractions/nameservice-strict>
+  include if exists <local/usr.bin.unbound-control>
+
+  network (create, bind, getattr, receive, send) netlink raw,
+
+  unix (connect, receive, send) type=stream peer=(addr=@/att/unbound-control/run/unbound/control),
+
+  /att/unbound-control/run/unbound/control rw,
+  owner /etc/unbound/conf.d/{,*} r,
+  owner /etc/unbound/unbound.conf r,
+}
