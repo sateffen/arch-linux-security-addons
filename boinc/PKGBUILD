@@ -1,5 +1,5 @@
 pkgname=boinc-security-addons
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Additional BOINC security configurations (systemd, apparmor)'
 arch=('any')
@@ -7,7 +7,7 @@ url='https://github.com/sateffen/arch-linux-security-addons'
 license=('MIT')
 depends=('boinc')
 source=('boinc-client.apparmor' 'boinc-client.systemd.conf')
-sha256sums=('2e01e76411390fb2de8f0eba422a74b722feffccca0a24a1942a7e599b401439'
+sha256sums=('a5dd98a906faaf5d5e690cce84c7257ded67707f5c4133a7d5d0c60932624466'
     'e4b4e4d393e3d6521135d10a7e01108a54fb6a40849f748a0cec5876fc46d55e')
 
 package() {
